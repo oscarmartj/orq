@@ -1,0 +1,10 @@
+{
+  "name": "orq",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Panel de cuotas y reparto de tareas entre Claude Code y Codex",
+  "bin": { "orq": "bin/orq" },
+  "engines": { "node": ">=22.13" },
+  "scripts": { "test": "node --test" }
+}

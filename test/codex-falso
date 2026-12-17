@@ -1,0 +1,13 @@
+#!/usr/bin/env node
+// Imita codex app-server con la forma del protocolo de codex-cli 0.178.0.
+import readline from 'node:readline';
+const s = (o) => process.stdout.write(JSON.stringify(o) + '\n');
+const t = Math.floor(Date.now() / 1000);
+readline.createInterface({ input: process.stdin }).on('line', (l) => {
+  const m = JSON.parse(l);
+  if (m.method === 'initialize') { s({ method: 'configWarning', params: {} }); s({ id: m.id, result: {} }); }
+  if (m.method === 'account/usage/read') s({ id: m.id, result: { summary: {}, dailyUsageBuckets: [{ startDate: new Date().toISOString().slice(0, 10), tokens: 1234567 }] } });
+  if (m.method === 'account/rateLimits/read') s({ id: m.id, result: { rateLimits: { planType: 'plus',
+    primary: { usedPercent: 62, windowDurationMins: 300, resetsAt: t + 9000 }, secondary: { usedPercent: 48, windowDurationMins: 10080, resetsAt: t + 4 * 86400 } },
+    rateLimitResetCredits: { availableCount: 1, credits: [{ id: 'x', status: 'available', resetType: 'codexRateLimits', grantedAt: t, expiresAt: t + 20 * 86400 }] } } });
+});
